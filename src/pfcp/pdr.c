@@ -151,7 +151,7 @@ int unix_sock_client_new(struct pdr *pdr)
         return err;
     }
 
-    err = (*psock)->ops->connect(*psock, (struct sockaddr *)addr,
+    err = (*psock)->ops->connect(*psock, (struct sockaddr_unsized *)addr,
             sizeof(addr->sun_family) + strlen(addr->sun_path), 0);
     if (err) {
         unix_sock_client_delete(pdr);
